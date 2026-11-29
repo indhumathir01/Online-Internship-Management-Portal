@@ -212,3 +212,8 @@ More help: [`documentation/SETUP_GUIDE.md`](documentation/SETUP_GUIDE.md)
 
 ## 📄 License
 Released under the MIT License – see [LICENSE](LICENSE). Made for educational use.
+## Live Website
+
+Online Internship Management Portal
+
+https://indhumathir01.github.io/Online-Internship-Management-Portal/

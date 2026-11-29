@@ -1,0 +1,12 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "java",
+            "name": "Run Internship Portal",
+            "request": "launch",
+            "mainClass": "com.internship.portal.Main",
+            "cwd": "${workspaceFolder}/backend"
+        }
+    ]
+}

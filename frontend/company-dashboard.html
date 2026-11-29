@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Company Dashboard - InternPortal</title>
+    <link rel="icon" href="../assets/images/logo.svg">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div id="navbar"></div>
+
+    <main>
+        <div class="container">
+            <div class="page-head">
+                <h1 id="welcome">Company dashboard</h1>
+                <p class="muted">Post internships and review the students who apply.</p>
+            </div>
+
+            <div class="stats" id="stats"></div>
+
+            <div class="tabs">
+                <button class="tab active" data-tab="internships">My Internships</button>
+                <button class="tab" data-tab="applicants">Applicants</button>
+                <button class="tab" data-tab="profile">Company Profile</button>
+            </div>
+
+            <!-- INTERNSHIPS -->
+            <section class="tab-panel active" id="tab-internships">
+                <div class="toolbar">
+                    <h2>Posted internships</h2>
+                    <button class="btn btn-primary btn-sm" onclick="openForm()">+ Post new internship</button>
+                </div>
+                <div class="table-wrap">
+                    <table>
+                        <thead><tr>
+                            <th>Title</th><th>Location</th><th>Deadline</th><th>Applicants</th><th>Status</th><th>Actions</th>
+                        </tr></thead>
+                        <tbody id="internshipRows"><tr><td colspan="6" class="loading">Loading...</td></tr></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- APPLICANTS -->
+            <section class="tab-panel" id="tab-applicants">
+                <div class="toolbar">
+                    <h2>Applicants</h2>
+                    <select id="internshipSelect" style="max-width:360px"></select>
+                </div>
+                <div class="table-wrap">
+                    <table>
+                        <thead><tr>
+                            <th>Student</th><th>College / Course</th><th>Applied on</th><th>Status</th><th>Action</th>
+                        </tr></thead>
+                        <tbody id="applicantRows"><tr><td colspan="5" class="center muted" style="padding:30px">Select an internship to see its applicants.</td></tr></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- PROFILE -->
+            <section class="tab-panel" id="tab-profile">
+                <div class="card" style="max-width:720px">
+                    <h2 class="mb">Company profile</h2>
+                    <div id="profileMsg" class="hidden"></div>
+                    <form id="profileForm" novalidate>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="fullName">Contact person</label>
+                                <input id="fullName" maxlength="100">
+                            </div>
+                            <div class="form-group">
+                                <label for="phone">Phone</label>
+                                <input id="phone" maxlength="15">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email (cannot be changed)</label>
+                            <input id="email" disabled>
+                        </div>
+                        <div class="form-group">
+                            <label for="companyName">Company name</label>
+                            <input id="companyName" maxlength="150">
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="industry">Industry</label>
+                                <input id="industry" maxlength="100">
+                            </div>
+                            <div class="form-group">
+                                <label for="location">Location</label>
+                                <input id="location" maxlength="100">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="website">Website</label>
+                            <input id="website" maxlength="150">
+                        </div>
+                        <div class="form-group">
+                            <label for="description">About the company</label>
+                            <textarea id="description"></textarea>
+                        </div>
+                        <button class="btn btn-primary" type="submit">Save changes</button>
+                    </form>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- POST / EDIT INTERNSHIP -->
+    <div class="modal-backdrop" id="formModal">
+        <div class="modal">
+            <button class="modal-close" onclick="closeModal('formModal')" aria-label="Close">&times;</button>
+            <h2 id="formTitle">Post new internship</h2>
+            <p class="muted mb">Fields marked * are required.</p>
+            <div id="formMsg" class="hidden"></div>
+            <form id="internshipForm" novalidate>
+                <input type="hidden" id="f_id">
+                <div class="form-group">
+                    <label for="f_title">Title <span class="req">*</span></label>
+                    <input id="f_title" maxlength="150" placeholder="e.g. Java Backend Developer Intern">
+                </div>
+                <div class="form-group">
+                    <label for="f_description">Description <span class="req">*</span></label>
+                    <textarea id="f_description" placeholder="What will the intern do? What will they learn?"></textarea>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="f_location">Location <span class="req">*</span></label>
+                        <input id="f_location" maxlength="100" placeholder="City or Remote">
+                    </div>
+                    <div class="form-group">
+                        <label for="f_workMode">Work mode <span class="req">*</span></label>
+                        <select id="f_workMode"><option>Remote</option><option selected>On-site</option><option>Hybrid</option></select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="f_durationMonths">Duration (months) <span class="req">*</span></label>
+                        <input type="number" id="f_durationMonths" min="1" max="24" value="3">
+                    </div>
+                    <div class="form-group">
+                        <label for="f_stipend">Stipend (₹ / month)</label>
+                        <input type="number" id="f_stipend" min="0" step="500" value="0">
+                        <div class="form-hint">Enter 0 for an unpaid internship.</div>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="f_openings">Openings</label>
+                        <input type="number" id="f_openings" min="1" value="1">
+                    </div>
+                    <div class="form-group">
+                        <label for="f_deadline">Application deadline <span class="req">*</span></label>
+                        <input type="date" id="f_deadline">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="f_skillsRequired">Skills required</label>
+                    <input id="f_skillsRequired" maxlength="255" placeholder="Java, SQL, Git (comma separated)">
+                </div>
+                <div class="form-group hidden" id="statusGroup">
+                    <label for="f_status">Status</label>
+                    <select id="f_status"><option value="OPEN">Open</option><option value="CLOSED">Closed</option></select>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-light" onclick="closeModal('formModal')">Cancel</button>
+                    <button type="submit" class="btn btn-primary" id="saveBtn">Save internship</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- REVIEW APPLICANT -->
+    <div class="modal-backdrop" id="reviewModal">
+        <div class="modal">
+            <button class="modal-close" onclick="closeModal('reviewModal')" aria-label="Close">&times;</button>
+            <div id="reviewBody"></div>
+        </div>
+    </div>
+
+    <div id="footer"></div>
+    <script src="js/common.js"></script>
+    <script src="js/company.js"></script>
+</body>
+</html>

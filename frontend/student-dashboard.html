@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard - InternPortal</title>
+    <link rel="icon" href="../assets/images/logo.svg">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div id="navbar"></div>
+
+    <main>
+        <div class="container">
+            <div class="page-head">
+                <h1 id="welcome">Student dashboard</h1>
+                <p class="muted">Track your applications and keep your profile up to date.</p>
+            </div>
+
+            <div class="stats" id="stats"></div>
+
+            <div class="tabs">
+                <button class="tab active" data-tab="applications">My Applications</button>
+                <button class="tab" data-tab="profile">My Profile</button>
+            </div>
+
+            <!-- APPLICATIONS -->
+            <section class="tab-panel active" id="tab-applications">
+                <div class="toolbar">
+                    <h2>Applications</h2>
+                    <a class="btn btn-primary btn-sm" href="internships.html">Find more internships</a>
+                </div>
+                <div class="table-wrap">
+                    <table>
+                        <thead><tr>
+                            <th>Internship</th><th>Company</th><th>Location</th><th>Applied on</th><th>Status</th><th>Action</th>
+                        </tr></thead>
+                        <tbody id="appRows"><tr><td colspan="6" class="loading">Loading...</td></tr></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- PROFILE -->
+            <section class="tab-panel" id="tab-profile">
+                <div class="card" style="max-width:720px">
+                    <h2 class="mb">Edit profile</h2>
+                    <div id="profileMsg" class="hidden"></div>
+                    <form id="profileForm" novalidate>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="fullName">Full name</label>
+                                <input id="fullName" maxlength="100">
+                            </div>
+                            <div class="form-group">
+                                <label for="phone">Phone</label>
+                                <input id="phone" maxlength="15">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email (cannot be changed)</label>
+                            <input id="email" disabled>
+                        </div>
+                        <div class="form-group">
+                            <label for="college">College / University</label>
+                            <input id="college" maxlength="150">
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="course">Course</label>
+                                <input id="course" maxlength="100">
+                            </div>
+                            <div class="form-group">
+                                <label for="yearOfStudy">Year of study</label>
+                                <select id="yearOfStudy">
+                                    <option value="">Select</option>
+                                    <option>1</option><option>2</option><option>3</option>
+                                    <option>4</option><option>5</option><option>6</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="skills">Skills</label>
+                            <input id="skills" placeholder="Java, SQL, HTML..." maxlength="255">
+                        </div>
+                        <div class="form-group">
+                            <label for="resumeLink">Resume link</label>
+                            <input id="resumeLink" placeholder="Google Drive / LinkedIn / portfolio link" maxlength="255">
+                            <div class="form-hint">Companies see this link when they review your application.</div>
+                        </div>
+                        <div class="form-group">
+                            <label for="about">About me</label>
+                            <textarea id="about" placeholder="A few lines about you..."></textarea>
+                        </div>
+                        <button class="btn btn-primary" type="submit">Save changes</button>
+                    </form>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- COVER LETTER VIEW -->
+    <div class="modal-backdrop" id="letterModal">
+        <div class="modal">
+            <button class="modal-close" onclick="closeModal('letterModal')" aria-label="Close">&times;</button>
+            <h2 id="letterTitle"></h2>
+            <p class="muted mb" id="letterSub"></p>
+            <h3 style="margin-bottom:6px">Your cover letter</h3>
+            <p class="pre" id="letterText"></p>
+        </div>
+    </div>
+
+    <div id="footer"></div>
+    <script src="js/common.js"></script>
+    <script src="js/student.js"></script>
+</body>
+</html>

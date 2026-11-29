@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Browse Internships - InternPortal</title>
+    <link rel="icon" href="../assets/images/logo.svg">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div id="navbar"></div>
+
+    <main>
+        <div class="container">
+            <div class="page-head">
+                <h1>Browse internships</h1>
+                <p class="muted">Search by title, company or skill, then apply in one click.</p>
+            </div>
+
+            <form class="filters" id="filterForm">
+                <div class="form-group">
+                    <label for="search">Search</label>
+                    <input id="search" placeholder="Java, data analyst, TechNova...">
+                </div>
+                <div class="form-group">
+                    <label for="workMode">Work mode</label>
+                    <select id="workMode">
+                        <option value="">All</option>
+                        <option>Remote</option>
+                        <option>On-site</option>
+                        <option>Hybrid</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="location">Location</label>
+                    <input id="location" placeholder="Any city">
+                </div>
+                <div class="actions">
+                    <button class="btn btn-primary" type="submit">Search</button>
+                    <button class="btn btn-light" type="button" id="resetBtn">Reset</button>
+                </div>
+            </form>
+
+            <p class="muted mb" id="count"></p>
+            <div id="results" class="grid"><div class="loading">Loading internships...</div></div>
+        </div>
+    </main>
+
+    <!-- DETAIL + APPLY WINDOW -->
+    <div class="modal-backdrop" id="detailModal">
+        <div class="modal">
+            <button class="modal-close" onclick="closeModal('detailModal')" aria-label="Close">&times;</button>
+            <div id="detailBody"></div>
+        </div>
+    </div>
+
+    <div id="footer"></div>
+    <script src="js/common.js"></script>
+    <script src="js/internships.js"></script>
+</body>
+</html>

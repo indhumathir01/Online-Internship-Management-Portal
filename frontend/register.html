@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - InternPortal</title>
+    <link rel="icon" href="../assets/images/logo.svg">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div id="navbar"></div>
+
+    <main>
+        <div class="auth-wrap wide">
+            <div class="auth-card">
+                <h1>Create your account</h1>
+                <p class="muted mb">Join as a student looking for internships, or as a company that is hiring.</p>
+
+                <div class="role-switch">
+                    <button type="button" id="btnStudent" class="active">🎓 I'm a Student</button>
+                    <button type="button" id="btnCompany">🏢 I'm a Company</button>
+                </div>
+
+                <div id="msg" class="hidden"></div>
+
+                <form id="registerForm" novalidate>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="fullName">Full name <span class="req">*</span></label>
+                            <input id="fullName" placeholder="e.g. Aarav Sharma" maxlength="100">
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone</label>
+                            <input id="phone" placeholder="9876543210" maxlength="15">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email <span class="req">*</span></label>
+                        <input type="email" id="email" placeholder="you@example.com" autocomplete="username">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="password">Password <span class="req">*</span></label>
+                            <input type="password" id="password" placeholder="Min. 6 characters" autocomplete="new-password">
+                        </div>
+                        <div class="form-group">
+                            <label for="confirm">Confirm password <span class="req">*</span></label>
+                            <input type="password" id="confirm" placeholder="Repeat password" autocomplete="new-password">
+                        </div>
+                    </div>
+
+                    <!-- Student-only fields -->
+                    <div id="studentFields">
+                        <div class="form-group">
+                            <label for="college">College / University <span class="req">*</span></label>
+                            <input id="college" placeholder="e.g. National Institute of Technology" maxlength="150">
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="course">Course</label>
+                                <input id="course" placeholder="e.g. B.Tech Computer Science" maxlength="100">
+                            </div>
+                            <div class="form-group">
+                                <label for="yearOfStudy">Year of study</label>
+                                <select id="yearOfStudy">
+                                    <option value="">Select</option>
+                                    <option>1</option><option>2</option><option>3</option>
+                                    <option>4</option><option>5</option><option>6</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="skills">Skills</label>
+                            <input id="skills" placeholder="Java, SQL, HTML, CSS (comma separated)" maxlength="255">
+                        </div>
+                    </div>
+
+                    <!-- Company-only fields -->
+                    <div id="companyFields" class="hidden">
+                        <div class="form-group">
+                            <label for="companyName">Company name <span class="req">*</span></label>
+                            <input id="companyName" placeholder="e.g. TechNova Solutions" maxlength="150">
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="industry">Industry</label>
+                                <input id="industry" placeholder="e.g. Information Technology" maxlength="100">
+                            </div>
+                            <div class="form-group">
+                                <label for="location">Location</label>
+                                <input id="location" placeholder="e.g. Bengaluru" maxlength="100">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="website">Website</label>
+                            <input id="website" placeholder="https://yourcompany.com" maxlength="150">
+                        </div>
+                    </div>
+
+                    <button class="btn btn-primary btn-block" id="submitBtn" type="submit">Create account</button>
+                </form>
+
+                <p class="center mt muted">Already registered? <a href="login.html">Log in</a></p>
+            </div>
+        </div>
+    </main>
+
+    <div id="footer"></div>
+    <script src="js/common.js"></script>
+    <script src="js/register.js"></script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InternPortal - Online Internship Management Portal</title>
+    <link rel="icon" href="../assets/images/logo.svg">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div id="navbar"></div>
+
+    <main>
+        <!-- HERO -->
+        <section class="hero">
+            <div class="container">
+                <h1>Find the internship that launches your career</h1>
+                <p>Browse openings from top companies, apply in a minute and track every application in one place.
+                   Companies can post internships and shortlist the best students.</p>
+                <div class="hero-actions">
+                    <a class="btn btn-light" href="internships.html">Browse Internships</a>
+                    <a class="btn btn-ghost" href="register.html">Create Free Account</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- HOW IT WORKS -->
+        <section class="section">
+            <div class="container">
+                <h2 class="section-title center">How it works</h2>
+                <p class="section-sub center">Three simple steps for students</p>
+                <div class="grid-3">
+                    <div class="card feature">
+                        <div class="step-num">1</div>
+                        <div class="icon">📝</div>
+                        <h3>Create your profile</h3>
+                        <p class="muted">Register as a student and add your college, course and skills.</p>
+                    </div>
+                    <div class="card feature">
+                        <div class="step-num">2</div>
+                        <div class="icon">🔍</div>
+                        <h3>Search &amp; apply</h3>
+                        <p class="muted">Filter by skill, location or work mode and apply with a short cover letter.</p>
+                    </div>
+                    <div class="card feature">
+                        <div class="step-num">3</div>
+                        <div class="icon">✅</div>
+                        <h3>Track your status</h3>
+                        <p class="muted">See when companies shortlist, accept or reject your application.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- LATEST INTERNSHIPS -->
+        <section class="section" style="padding-top:0">
+            <div class="container">
+                <div class="toolbar">
+                    <div>
+                        <h2 class="section-title" style="margin:0">Latest internships</h2>
+                        <p class="muted">Freshly posted by our partner companies</p>
+                    </div>
+                    <a class="btn btn-outline" href="internships.html">View all</a>
+                </div>
+                <div id="latest" class="grid"><div class="loading">Loading internships...</div></div>
+            </div>
+        </section>
+
+        <!-- FOR COMPANIES -->
+        <section class="section" style="padding-top:0">
+            <div class="container">
+                <div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap">
+                    <div>
+                        <h2>Hiring interns?</h2>
+                        <p class="muted">Post an internship, receive applications and manage candidates from your dashboard.</p>
+                    </div>
+                    <a class="btn btn-primary" href="register.html?role=COMPANY">Register your company</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="footer"></div>
+
+    <script src="js/common.js"></script>
+    <script src="js/index.js"></script>
+</body>
+</html>
